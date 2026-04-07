@@ -179,6 +179,7 @@
       `;
       container.appendChild(toast);
       lucide.createIcons();
+    displayFormattedDate();
       setTimeout(() => { toast.style.opacity = '0'; toast.style.transition = 'opacity 0.3s'; }, 3000);
       setTimeout(() => toast.remove(), 3500);
     }
@@ -215,11 +216,34 @@
       return valid;
     }
 
-    // Format tanggal lahir to DD/MM/YYYY
+    // Format tanggal lahir to MM/DD/YYYY for spreadsheet
     function formatTanggalLahir(dateStr) {
-      const d = new Date(dateStr);
-      const pad = (n) => String(n).padStart(2, '0');
-      return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+      // dateStr format: YYYY-MM-DD (dari HTML date input)
+      // Return format: MM/DD/YYYY (e.g., 09/07/1991)
+      if (!dateStr) return '';
+      const date = new Date(dateStr + 'T00:00:00Z');
+      const day = String(date.getUTCDate()).padStart(2, '0');
+      const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+      const year = date.getUTCFullYear();
+      return `${month}/${day}/${year}`;
+    }
+
+    // Display formatted date in input field for user to see
+    function displayFormattedDate() {
+      const dateInput = document.getElementById('tanggal_lahir');
+      dateInput.addEventListener('change', function() {
+        if (this.value) {
+          const formatted = formatTanggalLahir(this.value);
+          // Show tooltip with formatted date
+          const tooltip = this.parentElement.querySelector('.date-display') || document.createElement('div');
+          tooltip.className = 'date-display text-xs mt-1.5 font-semibold';
+          tooltip.style.color = '#0f5a50';
+          tooltip.textContent = `📅 ${formatted}`;
+          if (!this.parentElement.querySelector('.date-display')) {
+            this.parentElement.appendChild(tooltip);
+          }
+        }
+      });
     }
 
     // Submit to Google Sheets via Apps Script
@@ -365,5 +389,5 @@
 
     lucide.createIcons();
   </script>
- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e85d894e5fafd04',t:'MTc3NTUzMTQ5OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e861e55964ee787',t:'MTc3NTUzNDM1NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
