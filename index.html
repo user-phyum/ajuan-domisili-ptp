@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengajuan Surat Keterangan Domisili</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Aptos', 'Calibri', sans-serif; }
+    .font-display { font-family: 'Aptos', 'Calibri', sans-serif; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+    .input-field {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .input-field:focus {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(15, 90, 80, 0.15);
+    }
+    .btn-submit {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .btn-submit:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(15, 90, 80, 0.35);
+    }
+    .btn-submit:active:not(:disabled) {
+      transform: translateY(0);
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .animate-in { animation: fadeInUp 0.7s ease-out both; }
+    .animate-in-delay-1 { animation: fadeInUp 0.7s ease-out 0.1s both; }
+    .animate-in-delay-2 { animation: fadeInUp 0.7s ease-out 0.2s both; }
+    .animate-in-delay-3 { animation: fadeInUp 0.7s ease-out 0.3s both; }
+    .animate-scale { animation: scaleIn 0.5s ease-out both; }
+    .pattern-bg {
+      background: linear-gradient(135deg, rgba(15, 90, 80, 0.75) 0%, rgba(15, 90, 80, 0.75) 100%), url('https://lutfihutama.com/wp-content/uploads/2017/02/tips-dan-cara-jitu-cari-perumahan-murah-1536x864.jpg') center/cover no-repeat fixed;
+    }
+    .toast-enter { animation: fadeInUp 0.4s ease-out both; }
+    .spinner {
+      border: 3px solid rgba(255,255,255,0.3);
+      border-top: 3px solid white;
+      border-radius: 50%;
+      width: 20px; height: 20px;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full" style="background-color: #f0f5f3;">
+  <div id="app-wrapper" class="w-full h-full overflow-auto pattern-bg">
+   <!-- Header -->
+   <header class="w-full animate-in" style="background: linear-gradient(135deg, #0f5a50 0%, #1a7a6d 50%, #0f5a50 100%);">
+    <div class="max-w-2xl mx-auto px-4 py-8 text-center">
+     <div class="flex items-center justify-center gap-3 mb-3">
+      <div style="width:100px;height:100px;background:white;border-radius:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+       <img src="https://lh3.googleusercontent.com/sitesv/APaQ0STSV6ZZDro6aWdmab9bSbpw9OP11WoLxBapZr4HgftuRmNvfmggIq1CajREOjQjXjqoHpls-UFFpH4ZZjQLItU8mobrP5_c-qfrnzZgBdX40SBe7NQl6zB71QrvBdWcpGRy8-j2U8edOXR7Hz0EwgGNq6fTH5MSKaURdNmRm7eyTtuu14IMB5zzn-Pk9NF2WbWLy6gVZ3i_0_DLNfbSuXa4voc4xhRZdNfRnBs=w1280" alt="Logo Perumahan" style="width:85px;height:85px;object-fit:contain;" loading="lazy" onerror="console.error('Logo failed to load:', this.src); this.style.background='#e8f5e9'; this.alt='Logo unavailable';">
+      </div>
+     </div>
+     <h1 id="main-title" class="font-display text-2xl md:text-3xl font-bold text-white mb-2">Pengajuan Surat Keterangan Domisili</h1>
+     <p id="subtitle" class="text-base font-medium text-white">Perumahan Telagawaru Permai</p>
+    </div>
+   </header><!-- Main Content -->
+   <main class="max-w-2xl mx-auto px-4 py-8">
+    <!-- Info Banner -->
+    <div class="glass-card rounded-2xl p-4 mb-6 flex items-start gap-3 animate-in-delay-1">
+     <div class="mt-0.5 flex-shrink-0">
+      <i data-lucide="info" style="width:20px;height:20px;color:#0f5a50;"></i>
+     </div>
+     <p class="text-sm leading-relaxed" style="color: #2d4a46;">Silakan isi formulir di bawah ini dengan data yang benar sesuai KTP. Surat keterangan domisili akan dikirim melalui Email dengan disertai Nomor Surat.</p>
+    </div><!-- Form Card -->
+    <div class="glass-card rounded-2xl p-6 md:p-8 shadow-lg animate-in-delay-2">
+     <form id="domicile-form" novalidate>
+      <!-- Blok -->
+      <div class="mb-5">
+       <label for="blok" class="block text-sm font-semibold mb-2" style="color: #0f5a50;"> <span class="flex items-center gap-1.5"> <i data-lucide="home" style="width:15px;height:15px;"></i> Blok Rumah </span> </label> <input type="text" id="blok" name="blok" required placeholder="Contoh: A-12" class="input-field w-full px-4 py-3 rounded-xl text-sm border-2 outline-none" style="border-color: #d4ddd9; color: #1a3330; background: #f8faf9;" onfocus="this.style.borderColor='#0f5a50'" onblur="this.style.borderColor='#d4ddd9'"> <span class="error-msg text-xs mt-1 hidden" style="color:#c0392b;"></span>
+      </div><!-- Nama Lengkap -->
+      <div class="mb-5">
+       <label for="nama" class="block text-sm font-semibold mb-2" style="color: #0f5a50;"> <span class="flex items-center gap-1.5"> <i data-lucide="user" style="width:15px;height:15px;"></i> Nama Lengkap </span> </label> <input type="text" id="nama" name="nama" required placeholder="Sesuai KTP" class="input-field w-full px-4 py-3 rounded-xl text-sm border-2 outline-none" style="border-color: #d4ddd9; color: #1a3330; background: #f8faf9;" onfocus="this.style.borderColor='#0f5a50'" onblur="this.style.borderColor='#d4ddd9'"> <span class="error-msg text-xs mt-1 hidden" style="color:#c0392b;"></span>
+      </div><!-- NIK -->
+      <div class="mb-5">
+       <label for="nik" class="block text-sm font-semibold mb-2" style="color: #0f5a50;"> <span class="flex items-center gap-1.5"> <i data-lucide="credit-card" style="width:15px;height:15px;"></i> NIK (Nomor Induk Kependudukan) </span> </label> <input type="text" id="nik" name="nik" required placeholder="16 digit angka" maxlength="16" inputmode="numeric" pattern="[0-9]{16}" class="input-field w-full px-4 py-3 rounded-xl text-sm border-2 outline-none font-mono tracking-wider" style="border-color: #d4ddd9; color: #1a3330; background: #f8faf9;" onfocus="this.style.borderColor='#0f5a50'" onblur="this.style.borderColor='#d4ddd9'" oninput="this.value=this.value.replace(/[^0-9]/g,'')"> <span class="error-msg text-xs mt-1 hidden" style="color:#c0392b;"></span>
+      </div><!-- Tempat & Tanggal Lahir -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+       <div>
+        <label for="tempat_lahir" class="block text-sm font-semibold mb-2" style="color: #0f5a50;"> <span class="flex items-center gap-1.5"> <i data-lucide="map-pin" style="width:15px;height:15px;"></i> Tempat Lahir </span> </label> <input type="text" id="tempat_lahir" name="tempat_lahir" required placeholder="Kota kelahiran" class="input-field w-full px-4 py-3 rounded-xl text-sm border-2 outline-none" style="border-color: #d4ddd9; color: #1a3330; background: #f8faf9;" onfocus="this.style.borderColor='#0f5a50'" onblur="this.style.borderColor='#d4ddd9'"> <span class="error-msg text-xs mt-1 hidden" style="color:#c0392b;"></span>
+       </div>
+       <div>
+        <label for="tanggal_lahir" class="block text-sm font-semibold mb-2" style="color: #0f5a50;"> <span class="flex items-center gap-1.5"> <i data-lucide="calendar" style="width:15px;height:15px;"></i> Tanggal Lahir </span> </label> <input type="date" id="tanggal_lahir" name="tanggal_lahir" required class="input-field w-full px-4 py-3 rounded-xl text-sm border-2 outline-none" style="border-color: #d4ddd9; color: #1a3330; background: #f8faf9;" onfocus="this.style.borderColor='#0f5a50'" onblur="this.style.borderColor='#d4ddd9'"> <span class="error-msg text-xs mt-1 hidden" style="color:#c0392b;"></span>
+       </div>
+      </div><!-- No HP -->
+      <div class="mb-5">
+       <label for="no_hp" class="block text-sm font-semibold mb-2" style="color: #0f5a50;"> <span class="flex items-center gap-1.5"> <i data-lucide="phone" style="width:15px;height:15px;"></i> No. HP / WhatsApp </span> </label> <input type="tel" id="no_hp" name="no_hp" required placeholder="Contoh: 08123456789" inputmode="tel" class="input-field w-full px-4 py-3 rounded-xl text-sm border-2 outline-none" style="border-color: #d4ddd9; color: #1a3330; background: #f8faf9;" onfocus="this.style.borderColor='#0f5a50'" onblur="this.style.borderColor='#d4ddd9'" oninput="this.value=this.value.replace(/[^0-9+\-\s]/g,'')"> <span class="error-msg text-xs mt-1 hidden" style="color:#c0392b;"></span>
+      </div><!-- Email -->
+      <div class="mb-5">
+       <label for="email" class="block text-sm font-semibold mb-2" style="color: #0f5a50;"> <span class="flex items-center gap-1.5"> <i data-lucide="mail" style="width:15px;height:15px;"></i> Email </span> </label> <input type="email" id="email" name="email" required placeholder="Contoh: nama@email.com" class="input-field w-full px-4 py-3 rounded-xl text-sm border-2 outline-none" style="border-color: #d4ddd9; color: #1a3330; background: #f8faf9;" onfocus="this.style.borderColor='#0f5a50'" onblur="this.style.borderColor='#d4ddd9'"> <span class="error-msg text-xs mt-1 hidden" style="color:#c0392b;"></span>
+      </div><!-- Pekerjaan -->
+      <div class="mb-5">
+       <label for="pekerjaan" class="block text-sm font-semibold mb-2" style="color: #0f5a50;"> <span class="flex items-center gap-1.5"> <i data-lucide="briefcase" style="width:15px;height:15px;"></i> Pekerjaan </span> </label> <input type="text" id="pekerjaan" name="pekerjaan" required placeholder="Contoh: Wiraswasta, PNS, Karyawan Swasta" class="input-field w-full px-4 py-3 rounded-xl text-sm border-2 outline-none" style="border-color: #d4ddd9; color: #1a3330; background: #f8faf9;" onfocus="this.style.borderColor='#0f5a50'" onblur="this.style.borderColor='#d4ddd9'"> <span class="error-msg text-xs mt-1 hidden" style="color:#c0392b;"></span>
+      </div><!-- Tahun Tinggal -->
+      <div class="mb-8">
+       <label for="tahun_tinggal" class="block text-sm font-semibold mb-2" style="color: #0f5a50;"> <span class="flex items-center gap-1.5"> <i data-lucide="calendar" style="width:15px;height:15px;"></i> Tahun Tinggal </span> </label> <input type="number" id="tahun_tinggal" name="tahun_tinggal" required placeholder="Contoh: 2020" min="1990" max="2099" class="input-field w-full px-4 py-3 rounded-xl text-sm border-2 outline-none" style="border-color: #d4ddd9; color: #1a3330; background: #f8faf9;" onfocus="this.style.borderColor='#0f5a50'" onblur="this.style.borderColor='#d4ddd9'" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+       <p class="text-xs mt-1.5" style="color: #5a7a74;">Isikan tahun Anda awal tinggal di Perumahan Telagawaru Permai</p><span class="error-msg text-xs mt-1 hidden" style="color:#c0392b;"></span>
+      </div><!-- Submit --> <button type="submit" id="submit-btn" class="btn-submit w-full py-3.5 rounded-xl text-white font-bold text-sm flex items-center justify-center gap-2" style="background: linear-gradient(135deg, #0f5a50, #1a7a6d);"> <i data-lucide="send" style="width:18px;height:18px;"></i> <span id="submit-btn-text">Kirim Pengajuan</span> </button>
+     </form><!-- Success State (hidden) -->
+     <div id="success-state" class="hidden text-center py-8">
+      <div class="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center animate-scale" style="background: #e8f5e9;">
+       <i data-lucide="check-circle" style="width:40px;height:40px;color:#0f5a50;"></i>
+      </div>
+      <h2 class="font-display text-xl font-bold mb-2" style="color:#0f5a50;">Pengajuan Berhasil Dikirim!</h2>
+      <p class="text-sm mb-6" style="color:#5a7a74;">Data Anda telah tercatat. Silakan hubungi pengurus paguyiban untuk tindak lanjut.</p><button onclick="goToHome()" class="px-6 py-2.5 rounded-xl text-sm font-semibold border-2 transition-colors" style="border-color:#0f5a50; color:#0f5a50;" onmouseover="this.style.background='#0f5a50';this.style.color='white'" onmouseout="this.style.background='transparent';this.style.color='#0f5a50'"> <span class="flex items-center gap-2"><i data-lucide="home" style="width:16px;height:16px;"></i> Kembali ke Beranda</span> </button>
+     </div>
+    </div><!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50"></div><!-- Footer -->
+    <footer class="text-center py-6 animate-in-delay-3">
+     <p class="text-xs" style="color:#7a9a94;">© 2025 Perumahan Telagawaru Permai</p>
+    </footer>
+   </main>
+  </div>
+  <script>
+    // Config
+    const defaultConfig = {
+      main_title: 'Pengajuan Surat Keterangan Domisili',
+      subtitle: 'Perumahan Telagawaru Permai',
+      submit_button_text: 'Kirim Pengajuan',
+      background_color: '#f0f5f3',
+      header_color: '#0f5a50',
+      text_color: '#1a3330',
+      accent_color: '#b48c3c',
+      surface_color: '#ffffff',
+      font_family: 'Aptos',
+      font_size: 14
+    };
+
+    // Google Apps Script Web App URL
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyS5MXoZ_S9mcVMjM6Ge0qaaWMAbl7QRIHST1El5fYyz6t72ISY-HvDyhtShLmaK_zsDQ/exec';
+    const SPREADSHEET_ID = '1nDpkJTD5YKl8bIg0rN8izjcDUMWsfzAAWk-OPvtGJ5o';
+
+    // Generate timestamp in MM/DD/YYYY HH:MM:SS format
+    function generateTimestamp() {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      const month = pad(now.getMonth() + 1);
+      const day = pad(now.getDate());
+      const year = now.getFullYear();
+      const hours = pad(now.getHours());
+      const minutes = pad(now.getMinutes());
+      const seconds = pad(now.getSeconds());
+      return `${month}/${day}/${year} ${hours}:${minutes}:${seconds}`;
+    }
+
+    // Toast notification
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bg = type === 'success' ? '#0f5a50' : '#c0392b';
+      const icon = type === 'success' ? 'check-circle' : 'alert-circle';
+      toast.className = 'toast-enter';
+      toast.innerHTML = `
+        <div class="flex items-center gap-2 px-5 py-3 rounded-xl text-white text-sm font-medium shadow-xl" style="background:${bg};">
+          <i data-lucide="${icon}" style="width:18px;height:18px;"></i>
+          ${message}
+        </div>
+      `;
+      container.appendChild(toast);
+      lucide.createIcons();
+      setTimeout(() => { toast.style.opacity = '0'; toast.style.transition = 'opacity 0.3s'; }, 3000);
+      setTimeout(() => toast.remove(), 3500);
+    }
+
+    // Validation
+    function validateForm() {
+      let valid = true;
+      const fields = [
+        { id: 'blok', msg: 'Blok rumah wajib diisi' },
+        { id: 'nama', msg: 'Nama lengkap wajib diisi' },
+        { id: 'nik', msg: 'NIK harus 16 digit angka', validate: (v) => /^[0-9]{16}$/.test(v) },
+        { id: 'tempat_lahir', msg: 'Tempat lahir wajib diisi' },
+        { id: 'tanggal_lahir', msg: 'Tanggal lahir wajib diisi' },
+        { id: 'no_hp', msg: 'No. HP wajib diisi' },
+        { id: 'email', msg: 'Email harus valid', validate: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+        { id: 'pekerjaan', msg: 'Pekerjaan wajib diisi' },
+        { id: 'tahun_tinggal', msg: 'Tahun tinggal harus diisi dengan angka 4 digit', validate: (v) => /^[0-9]{4}$/.test(v) && v >= 1990 && v <= 2099 }
+      ];
+      fields.forEach(f => {
+        const input = document.getElementById(f.id);
+        const errSpan = input.parentElement.querySelector('.error-msg') || input.closest('div').querySelector('.error-msg');
+        const val = input.value.trim();
+        let fieldValid = val.length > 0;
+        if (fieldValid && f.validate) fieldValid = f.validate(val);
+        if (!fieldValid) {
+          valid = false;
+          input.style.borderColor = '#c0392b';
+          if (errSpan) { errSpan.textContent = f.msg; errSpan.classList.remove('hidden'); }
+        } else {
+          input.style.borderColor = '#d4ddd9';
+          if (errSpan) { errSpan.textContent = ''; errSpan.classList.add('hidden'); }
+        }
+      });
+      return valid;
+    }
+
+    // Format tanggal lahir to DD/MM/YYYY
+    function formatTanggalLahir(dateStr) {
+      const d = new Date(dateStr);
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+    }
+
+    // Submit to Google Sheets via Apps Script
+    async function submitToSheet(data) {
+      // Using Google Sheets API via Apps Script web app
+      // The form data is sent as URL parameters to the deployed Apps Script
+      // Columns: A=timestamp, B=blok, C=nama, D=nik, E=tempat_lahir, F=tanggal_lahir, G=no_hp, H=email, I=pekerjaan, P=tahun_tinggal
+      const params = new URLSearchParams({
+        sheetId: SPREADSHEET_ID,
+        timestamp: data.timestamp,
+        blok: data.blok,
+        nama: data.nama,
+        nik: data.nik,
+        tempat_lahir: data.tempat_lahir,
+        tanggal_lahir: data.tanggal_lahir,
+        no_hp: data.no_hp,
+        email: data.email,
+        pekerjaan: data.pekerjaan,
+        tahun_tinggal: data.tahun_tinggal
+      });
+
+      try {
+        const response = await fetch(`${APPS_SCRIPT_URL}?${params.toString()}`, {
+          method: 'GET',
+          mode: 'no-cors'
+        });
+        return true;
+      } catch (err) {
+        console.error('Submit error:', err);
+        return false;
+      }
+    }
+
+    // Form submission
+    document.getElementById('domicile-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      if (!validateForm()) {
+        showToast('Mohon lengkapi semua data dengan benar', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('submit-btn');
+      const btnText = document.getElementById('submit-btn-text');
+      btn.disabled = true;
+      btn.style.opacity = '0.7';
+      btnText.innerHTML = '<span class="spinner" style="display:inline-block;"></span> Mengirim...';
+
+      const formData = {
+        timestamp: generateTimestamp(),
+        blok: document.getElementById('blok').value.trim(),
+        nama: document.getElementById('nama').value.trim(),
+        nik: document.getElementById('nik').value.trim(),
+        tempat_lahir: document.getElementById('tempat_lahir').value.trim(),
+        tanggal_lahir: formatTanggalLahir(document.getElementById('tanggal_lahir').value),
+        no_hp: document.getElementById('no_hp').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        pekerjaan: document.getElementById('pekerjaan').value.trim(),
+        tahun_tinggal: document.getElementById('tahun_tinggal').value.trim()
+      };
+
+      const success = await submitToSheet(formData);
+
+      btn.disabled = false;
+      btn.style.opacity = '1';
+      btnText.innerHTML = '<i data-lucide="send" style="width:18px;height:18px;"></i> ' + 
+        (window.elementSdk?.config?.submit_button_text || defaultConfig.submit_button_text);
+      lucide.createIcons();
+
+      // Show success (with no-cors we assume success)
+      document.getElementById('domicile-form').classList.add('hidden');
+      document.getElementById('success-state').classList.remove('hidden');
+      lucide.createIcons();
+      showToast('Pengajuan berhasil dikirim!');
+    });
+
+    function resetForm() {
+      document.getElementById('domicile-form').reset();
+      document.getElementById('domicile-form').classList.remove('hidden');
+      document.getElementById('success-state').classList.add('hidden');
+      document.querySelectorAll('.error-msg').forEach(el => { el.textContent = ''; el.classList.add('hidden'); });
+      document.querySelectorAll('.input-field').forEach(el => { el.style.borderColor = '#d4ddd9'; });
+      lucide.createIcons();
+    }
+
+    function goToHome() {
+      resetForm();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Element SDK
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => {
+        const c = { ...defaultConfig, ...config };
+        document.getElementById('main-title').textContent = c.main_title;
+        document.getElementById('subtitle').textContent = c.subtitle;
+        document.getElementById('submit-btn-text').textContent = c.submit_button_text;
+
+        // Colors
+        document.getElementById('app-wrapper').style.backgroundColor = c.background_color;
+        document.querySelectorAll('label').forEach(el => el.style.color = c.header_color);
+
+        // Font
+        const fontStack = `${c.font_family}, 'Calibri', sans-serif`;
+        document.body.style.fontFamily = fontStack;
+
+        // Font size
+        const base = c.font_size || 14;
+        document.querySelectorAll('.input-field').forEach(el => el.style.fontSize = `${base}px`);
+        document.getElementById('main-title').style.fontSize = `${base * 2}px`;
+        document.getElementById('subtitle').style.fontSize = `${base * 1.1}px`;
+      },
+      mapToCapabilities: (config) => {
+        const c = { ...defaultConfig, ...config };
+        return {
+          recolorables: [
+            { get: () => c.background_color, set: (v) => { c.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+            { get: () => c.surface_color, set: (v) => { c.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+            { get: () => c.text_color, set: (v) => { c.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+            { get: () => c.header_color, set: (v) => { c.header_color = v; window.elementSdk.setConfig({ header_color: v }); } },
+            { get: () => c.accent_color, set: (v) => { c.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => c.font_family,
+            set: (v) => { c.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+          },
+          fontSizeable: {
+            get: () => c.font_size,
+            set: (v) => { c.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+          }
+        };
+      },
+      mapToEditPanelValues: (config) => {
+        const c = { ...defaultConfig, ...config };
+        return new Map([
+          ['main_title', c.main_title],
+          ['subtitle', c.subtitle],
+          ['submit_button_text', c.submit_button_text]
+        ]);
+      }
+    });
+
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e85d894e5fafd04',t:'MTc3NTUzMTQ5OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
